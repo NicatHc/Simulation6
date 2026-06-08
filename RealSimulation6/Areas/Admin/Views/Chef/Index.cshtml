@@ -1,0 +1,50 @@
+﻿@using RealSimulation6.ViewModels.Chef
+@model List<Chef>
+
+
+
+
+
+<div class="col-lg-6 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Basic Table</h4>
+            <p class="card-description">
+                Add class <code>.table</code>
+            </p>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <a asp-action="Create" class="btn btn-primary" >Create</a>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Functions(NEWW)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                            @foreach (Chef chef in Model)
+                            {
+                                <tr>
+                                <td><img src="~/assets/images/@chef.Image" class="img-responsive" alt=""></td>
+                                <td>@chef.Name</td>
+                                <td>@chef.Status</td>
+                                <td>@chef.Description</td>
+                                <td>
+                                    <a asp-action="update"  class="btn btn-inverse-secondary"   asp-route-Id="@chef.Id"            >Update</a>
+                                    <a asp-action="detail" class="btn btn-primary" asp-route-Id="@chef.Id">Detail</a>
+                                    <a asp-action="delete" class="btn btn-danger" asp-route-Id="@chef.Id">Delete</a>
+
+                                </td>
+                            </tr>
+                            }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
